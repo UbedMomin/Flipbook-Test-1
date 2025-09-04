@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>FlipBook Studio - Viewer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="viewer-container">
+        <header class="viewer-header">
+            <div class="viewer-title">
+                <i class="fas fa-book-open"></i>
+                <span>FlipBook Viewer</span>
+            </div>
+            <div class="viewer-controls">
+                <button class="control-btn" id="fullscreen-btn" title="Fullscreen">
+                    <i class="fas fa-expand"></i>
+                </button>
+                <button class="control-btn" id="download-btn" title="Download">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="control-btn" id="back-to-upload" title="Back to Upload">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="flipbook-wrapper">
+            <div class="flipbook" id="flipbook">
+                <!-- Pages will be dynamically generated here -->
+            </div>
+        </div>
+
+        <div class="page-navigation">
+            <button class="nav-btn" id="first-page">
+                <i class="fas fa-angle-double-left"></i> First
+            </button>
+            <button class="nav-btn" id="prev-page">
+                <i class="fas fa-angle-left"></i> Previous
+            </button>
+            <div class="page-info">
+                <span id="current-page">1</span> / <span id="total-pages">1</span>
+            </div>
+            <button class="nav-btn" id="next-page">
+                Next <i class="fas fa-angle-right"></i>
+            </button>
+            <button class="nav-btn" id="last-page">
+                Last <i class="fas fa-angle-double-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <script src="jquery.js"></script>
+    <script src="storage-utils.js"></script>
+    <script src="turn.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="viewer.js"></script>
+</body>
+</html>

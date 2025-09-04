@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>FlipBook Studio - Upload</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="upload-container">
+
+        <div class="upload-grid">
+            <!-- Front Cover Upload -->
+            <div class="upload-section">
+                <h3><i class="fas fa-bookmark"></i> Front Cover</h3>
+                <div class="drop-zone" id="front-cover-zone" data-type="front">
+                    <div class="drop-content">
+                        <i class="fas fa-image"></i>
+                        <p>Drop your front cover image here</p>
+                        <small>JPG, PNG - Max 10MB</small>
+                        <button type="button" class="browse-btn">Browse Files</button>
+                        <input type="file" accept="image/*" class="file-input" id="front-cover-input">
+                    </div>
+                    <div class="preview-container" style="display: none;">
+                        <img class="preview-image" alt="Front Cover Preview">
+                        <div class="preview-overlay">
+                            <button class="change-btn"><i class="fas fa-edit"></i></button>
+                            <button class="remove-btn"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Upload -->
+            <div class="upload-section main-content">
+                <h3><i class="fas fa-file-alt"></i> Main Content</h3>
+                <div class="content-tabs">
+                    <button class="tab-btn active" data-tab="images">Images</button>
+                    <button class="tab-btn" data-tab="pdf">PDF</button>
+                </div>
+                
+                <div class="tab-content active" id="images-tab">
+                    <div class="drop-zone" id="content-images-zone" data-type="content">
+                        <div class="drop-content">
+                            <i class="fas fa-images"></i>
+                            <p>Drop your content images here</p>
+                            <small>JPG, PNG - Multiple files allowed</small>
+                            <button type="button" class="browse-btn">Browse Files</button>
+                            <input type="file" accept="image/*" multiple class="file-input" id="content-images-input">
+                        </div>
+                        <div class="preview-grid" id="content-preview-grid"></div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="pdf-tab">
+                    <div class="drop-zone" id="content-pdf-zone" data-type="pdf">
+                        <div class="drop-content">
+                            <i class="fas fa-file-pdf"></i>
+                            <p>Drop your PDF file here</p>
+                            <small>PDF - Max 50MB</small>
+                            <button type="button" class="browse-btn">Browse Files</button>
+                            <input type="file" accept=".pdf" class="file-input" id="content-pdf-input">
+                        </div>
+                        <div class="preview-container" style="display: none;">
+                            <div class="pdf-preview">
+                                <i class="fas fa-file-pdf"></i>
+                                <span class="pdf-name"></span>
+                            </div>
+                            <div class="preview-overlay">
+                                <button class="change-btn"><i class="fas fa-edit"></i></button>
+                                <button class="remove-btn"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Cover Upload -->
+            <div class="upload-section">
+                <h3><i class="fas fa-bookmark"></i> Back Cover</h3>
+                <div class="drop-zone" id="back-cover-zone" data-type="back">
+                    <div class="drop-content">
+                        <i class="fas fa-image"></i>
+                        <p>Drop your back cover image here</p>
+                        <small>JPG, PNG - Max 10MB</small>
+                        <button type="button" class="browse-btn">Browse Files</button>
+                        <input type="file" accept="image/*" class="file-input" id="back-cover-input">
+                    </div>
+                    <div class="preview-container" style="display: none;">
+                        <img class="preview-image" alt="Back Cover Preview">
+                        <div class="preview-overlay">
+                            <button class="change-btn"><i class="fas fa-edit"></i></button>
+                            <button class="remove-btn"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="clear-all-btn" id="clear-all">
+                <i class="fas fa-trash-alt"></i> Clear All
+            </button>
+            <button class="create-flipbook-btn" id="create-flipbook" disabled>
+                <i class="fas fa-magic"></i> Create FlipBook
+            </button>
+        </div>
+
+        <div class="upload-status">
+            <div class="status-item">
+                <span class="status-label">Front Cover:</span>
+                <span class="status-value" id="front-status">Not uploaded</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Content:</span>
+                <span class="status-value" id="content-status">Not uploaded</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Back Cover:</span>
+                <span class="status-value" id="back-status">Not uploaded</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="jquery.js"></script>
+    <script src="storage-utils.js"></script>
+    <script src="upload.js"></script>
+</body>
+</html>
